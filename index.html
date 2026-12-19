@@ -2,21 +2,574 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1C1518" />
     <meta
       name="description"
-      content="Lucirte — Catálogo de perfumes, maquillaje y productos de belleza."
+      content="Lucirte. Perfumes árabes, body mists y maquillaje con stock y pedidos en Porteña y entregas en Freyre."
     />
-    <title>Lucirte — Perfumes &amp; Maquillaje</title>
+    <meta name="author" content="Lucirte" />
+
+    <!-- Favicons & App Icons -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lucirte" />
+    <meta property="og:url" content="https://flitzfa.github.io/web-lucirte/" />
+    <meta property="og:title" content="Lucirte · Perfumes &amp; Maquillaje" />
+    <meta
+      property="og:description"
+      content="Fragancias árabes, body mists y maquillaje con stock y pedidos en Porteña y entregas en Freyre."
+    />
+    <meta property="og:image" content="https://flitzfa.github.io/web-lucirte/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://flitzfa.github.io/web-lucirte/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lucirte · Perfumes &amp; Maquillaje" />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lucirte · Perfumes &amp; Maquillaje" />
+    <meta
+      name="twitter:description"
+      content="Fragancias árabes, body mists y maquillaje con stock y pedidos en Porteña y entregas en Freyre."
+    />
+    <meta name="twitter:image" content="https://flitzfa.github.io/web-lucirte/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Lucirte · Perfumes &amp; Maquillaje" />
+
+    <title>Lucirte · Perfumes &amp; Maquillaje</title>
+
+    <!-- Fonts: Cormorant Garamond (display) + Plus Jakarta Sans (UI / body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="./src/css/main.css" />
   </head>
   <body>
-    <main class="app-shell">
-      <p class="eyebrow">Lucirte</p>
-      <h1>Perfumes &amp; Maquillaje</h1>
-      <p class="subtitle">Catálogo en preparación.</p>
+    <a class="skip-link" href="#catalogo">Ir al catálogo</a>
+
+    <div class="connection-status" id="connection-status" role="status" aria-live="polite" hidden>
+      Estás sin conexión. Mostramos el último catálogo guardado en este dispositivo.
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio" aria-label="Lucirte, ir al inicio">
+          <span class="brand-monogram" aria-hidden="true">L</span>
+          <span class="brand-wordmark">Lucirte</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a class="nav-link" href="#catalogo">Catálogo</a>
+          <a class="nav-link" href="#como-comprar">Cómo comprar</a>
+          <a
+            class="nav-link"
+            href="https://www.instagram.com/lucirte.ok/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+        </nav>
+
+        <button
+          class="cart-trigger"
+          id="cart-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg
+            class="cart-trigger-icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 8h12l1 12H5L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="cart-trigger-label">Pedido</span>
+          <span class="cart-count" id="cart-count" aria-label="0 productos">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-ambient" aria-hidden="true">
+          <svg class="hero-ornament" viewBox="0 0 1200 680" fill="none" preserveAspectRatio="xMidYMid slice">
+            <ellipse cx="600" cy="340" rx="460" ry="260" stroke="#B8926A" stroke-opacity="0.16" stroke-width="1" />
+            <ellipse cx="600" cy="340" rx="580" ry="330" stroke="#A84A5E" stroke-opacity="0.08" stroke-width="1" />
+          </svg>
+        </div>
+
+        <div class="hero-inner">
+          <h1 class="hero-title" id="hero-title">Perfumes y maquillaje para hacerte lucir</h1>
+          <p class="hero-copy">
+            Fragancias árabes, body mists y maquillaje con stock disponible y pedidos a medida en Porteña y Freyre.
+          </p>
+          <div class="hero-action">
+            <a class="btn btn-primary" href="#catalogo">Explorar catálogo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+        <div class="section-inner">
+          <div class="demo-banner" id="demo-banner" role="status" hidden>
+            <p>Vista previa con productos de ejemplo. Conectá tu base de datos para mostrar el catálogo real.</p>
+            <button class="demo-banner-close" id="demo-banner-close" type="button" aria-label="Cerrar aviso">
+              Cerrar
+            </button>
+          </div>
+
+          <div class="catalog-head">
+            <h2 class="section-title" id="catalog-title">Catálogo</h2>
+
+            <div class="search-wrap">
+              <svg
+                class="search-icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.8-3.8" />
+              </svg>
+              <label class="sr-only" for="search-input">Buscar productos</label>
+              <input
+                class="search-input"
+                id="search-input"
+                type="search"
+                placeholder="Buscar perfume, body mist o labial..."
+                autocomplete="off"
+              />
+              <button class="search-clear" id="clear-search-btn" type="button" aria-label="Limpiar búsqueda" hidden>
+                ×
+              </button>
+            </div>
+          </div>
+
+          <div class="category-bar">
+            <div
+              class="category-filters"
+              id="category-filters"
+              role="tablist"
+              aria-label="Filtrar por categoría"
+            ></div>
+            <p class="catalog-summary" id="catalog-summary" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="catalog-grid" id="catalog-grid" aria-busy="false"></div>
+          <div class="load-more-wrap" id="load-more-container"></div>
+        </div>
+      </section>
+
+      <section class="info-section" id="como-comprar" aria-labelledby="info-title">
+        <div class="section-inner">
+          <h2 class="section-title" id="info-title">Cómo comprar</h2>
+
+          <div class="info-list">
+            <article class="info-item">
+              <h3 class="info-item-title">Ver sin compromiso</h3>
+              <p class="info-item-text">
+                Elegí y consultá tranquila en Porteña o coordiná entrega en Freyre.
+              </p>
+            </article>
+
+            <article class="info-item">
+              <h3 class="info-item-title">Stock y pedidos</h3>
+              <p class="info-item-text">
+                Productos disponibles al instante y encargos a medida.
+              </p>
+            </article>
+
+            <article class="info-item">
+              <h3 class="info-item-title">Aboná en 2 veces</h3>
+              <p class="info-item-text">
+                Efectivo o transferencia; podés pagar en dos cuotas dentro de un mes (pasado el mes el monto se ajusta semanalmente).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-wordmark">Lucirte</span>
+          <p class="footer-meta">Perfumes &amp; Maquillaje · Porteña y entregas en Freyre</p>
+        </div>
+
+        <div class="footer-links">
+          <a
+            class="footer-link"
+            href="https://www.instagram.com/lucirte.ok/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @lucirte.ok
+          </a>
+          <a class="footer-link footer-admin-link" href="./admin.html">Admin</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="modal-overlay" hidden></div>
+    <section
+      class="product-modal"
+      id="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-hidden="true"
+      hidden
+    >
+      <button class="icon-btn modal-close" id="modal-close" type="button" aria-label="Cerrar detalle">×</button>
+
+      <div class="modal-layout">
+        <div class="modal-media">
+          <div class="modal-image-stage" id="modal-image-stage">
+            <img id="modal-image" alt="" width="720" height="720" />
+            <button
+              class="modal-zoom-btn"
+              id="modal-zoom-btn"
+              type="button"
+              aria-label="Ampliar imagen"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.8-3.8M11 8v6M8 11h6" />
+              </svg>
+            </button>
+            <button
+              class="modal-nav modal-nav--prev"
+              id="modal-prev-btn"
+              type="button"
+              aria-label="Foto anterior"
+              hidden
+            >
+              ‹
+            </button>
+            <button
+              class="modal-nav modal-nav--next"
+              id="modal-next-btn"
+              type="button"
+              aria-label="Foto siguiente"
+              hidden
+            >
+              ›
+            </button>
+          </div>
+          <div class="modal-dots" id="modal-dots" aria-label="Selector de fotos" hidden></div>
+        </div>
+
+        <div class="modal-info">
+          <p class="modal-category" id="modal-category"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-price" id="modal-price"></p>
+          <p class="modal-description" id="modal-description"></p>
+
+          <fieldset class="modal-variants" id="modal-variants-fieldset" hidden>
+            <legend class="field-label">Elegí una opción</legend>
+            <div class="variant-list" id="modal-variants" role="radiogroup" aria-label="Opciones del producto"></div>
+          </fieldset>
+
+          <p class="modal-selection" id="modal-selection" aria-live="polite"></p>
+
+          <div class="modal-actions">
+            <div class="qty-stepper" id="modal-qty-stepper" role="group" aria-label="Cantidad">
+              <button class="qty-btn" id="modal-qty-dec" type="button" aria-label="Restar una unidad">−</button>
+              <span class="qty-value" id="modal-qty-value" aria-live="polite">1</span>
+              <button class="qty-btn" id="modal-qty-inc" type="button" aria-label="Sumar una unidad">+</button>
+            </div>
+            <button class="btn btn-primary modal-add-btn" id="modal-add-btn" type="button">
+              Agregar al pedido
+            </button>
+          </div>
+
+          <button class="text-btn modal-share-btn" id="modal-share-btn" type="button">
+            Copiar enlace del producto
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image Lightbox -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Vista ampliada de imagen"
+      aria-hidden="true"
+      hidden
+    >
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar vista ampliada">×</button>
+      <button
+        class="lightbox-nav lightbox-nav--prev"
+        id="lightbox-prev"
+        type="button"
+        aria-label="Imagen anterior"
+        hidden
+      >
+        ‹
+      </button>
+      <div class="lightbox-stage">
+        <img id="lightbox-image" alt="" />
+      </div>
+      <button
+        class="lightbox-nav lightbox-nav--next"
+        id="lightbox-next"
+        type="button"
+        aria-label="Imagen siguiente"
+        hidden
+      >
+        ›
+      </button>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay" hidden></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="cart-header">
+        <h2 class="cart-title" id="cart-title">Tu pedido</h2>
+        <button class="icon-btn" id="cart-close" type="button" aria-label="Cerrar pedido">×</button>
+      </div>
+
+      <div class="cart-body">
+        <div class="cart-items" id="cart-items"></div>
+
+        <div class="cart-options" id="cart-options">
+          <div class="field-group">
+            <p class="field-label" id="delivery-label">Entrega</p>
+            <div class="custom-select" data-select-target="delivery-method">
+              <input type="hidden" id="delivery-method" name="delivery-method" value="Retiro en Porteña" />
+              <button
+                class="custom-select-trigger"
+                type="button"
+                aria-labelledby="delivery-label delivery-value"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span id="delivery-value">Retiro en Porteña</span>
+                <svg
+                  class="custom-select-chevron"
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5.5 7.5 4.5 5 4.5-5" />
+                </svg>
+              </button>
+              <div class="custom-select-menu" role="listbox" aria-labelledby="delivery-label" hidden>
+                <button
+                  class="custom-select-option"
+                  type="button"
+                  role="option"
+                  data-value="Retiro en Porteña"
+                  aria-selected="true"
+                >
+                  Retiro en Porteña
+                </button>
+                <button
+                  class="custom-select-option"
+                  type="button"
+                  role="option"
+                  data-value="Entrega en Freyre"
+                  aria-selected="false"
+                >
+                  Entrega en Freyre
+                </button>
+                <button
+                  class="custom-select-option"
+                  type="button"
+                  role="option"
+                  data-value="A coordinar"
+                  aria-selected="false"
+                >
+                  A coordinar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <p class="field-label" id="payment-label">Medio de pago</p>
+            <div class="custom-select" data-select-target="payment-method">
+              <input type="hidden" id="payment-method" name="payment-method" value="Efectivo" />
+              <button
+                class="custom-select-trigger"
+                type="button"
+                aria-labelledby="payment-label payment-value"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span id="payment-value">Efectivo</span>
+                <svg
+                  class="custom-select-chevron"
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m5.5 7.5 4.5 5 4.5-5" />
+                </svg>
+              </button>
+              <div class="custom-select-menu" role="listbox" aria-labelledby="payment-label" hidden>
+                <button
+                  class="custom-select-option"
+                  type="button"
+                  role="option"
+                  data-value="Efectivo"
+                  aria-selected="true"
+                >
+                  Efectivo
+                </button>
+                <button
+                  class="custom-select-option"
+                  type="button"
+                  role="option"
+                  data-value="Transferencia"
+                  aria-selected="false"
+                >
+                  Transferencia
+                </button>
+                <button
+                  class="custom-select-option"
+                  type="button"
+                  role="option"
+                  data-value="En 2 veces (dentro de 1 mes)"
+                  aria-selected="false"
+                >
+                  En 2 veces (dentro de 1 mes)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="transfer-info" id="transfer-info" hidden>
+            <p class="transfer-title">Datos de transferencia</p>
+            <div class="transfer-row" id="transfer-holder-row">
+              <span>Titular: <strong id="transfer-holder">A confirmar por WhatsApp</strong></span>
+            </div>
+            <div class="transfer-row" id="transfer-cbu-row" hidden>
+              <span>CBU: <strong id="transfer-cbu"></strong></span>
+              <button class="copy-btn" type="button" id="copy-cbu-btn">Copiar</button>
+            </div>
+            <div class="transfer-row" id="transfer-alias-row" hidden>
+              <span>Alias: <strong id="transfer-alias"></strong></span>
+              <button class="copy-btn" type="button" id="copy-alias-btn">Copiar</button>
+            </div>
+            <p class="transfer-note">Después enviá el comprobante por WhatsApp.</p>
+          </div>
+
+          <p class="installments-note" id="installments-note" hidden>
+            Podés abonar en dos cuotas dentro de un mes. Pasado el mes, el monto se ajusta semanalmente.
+          </p>
+        </div>
+      </div>
+
+      <div class="cart-footer">
+        <button class="text-btn clear-cart-btn" id="clear-cart-btn" type="button" hidden>Vaciar pedido</button>
+        <div class="cart-total">
+          <span>Total estimado</span>
+          <strong id="cart-total-price">$0</strong>
+        </div>
+        <button class="btn btn-primary cart-checkout-btn" id="checkout-btn" type="button">
+          Enviar pedido por WhatsApp
+        </button>
+        <div class="whatsapp-fallback" id="whatsapp-fallback" hidden>
+          <p class="fallback-note">Si no se abre WhatsApp, copiá el mensaje y envialo por privado o Instagram.</p>
+          <textarea class="fallback-text" id="whatsapp-fallback-text" rows="4" readonly></textarea>
+          <button class="btn btn-secondary fallback-copy-btn" id="copy-order-btn" type="button">
+            Copiar pedido
+          </button>
+        </div>
+        <p class="cart-footer-note" id="cart-footer-note">
+          El mensaje queda listo para que lo revises antes de enviarlo.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Confirm Dialog -->
+    <div
+      class="confirm-overlay"
+      id="confirm-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-message"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="confirm-dialog">
+        <h2 class="confirm-title" id="confirm-title">¿Vaciar el pedido?</h2>
+        <p class="confirm-message" id="confirm-message">
+          Se van a quitar todos los productos que sumaste hasta ahora.
+        </p>
+        <div class="confirm-actions">
+          <button class="btn btn-secondary" id="confirm-cancel" type="button">Cancelar</button>
+          <button class="btn btn-primary" id="confirm-accept" type="button">Sí, vaciar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
     <script type="module" src="./src/js/main.js"></script>
   </body>
 </html>
