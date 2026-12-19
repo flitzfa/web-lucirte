@@ -25,7 +25,7 @@
 ## Etapas
 
 ### Parte 1: Web catálogo + Panel Admin
-- [ ] **Etapa 1 — Base del proyecto web y estructura**
+- [x] **Etapa 1 — Base del proyecto web y estructura**
   - Estructura Vite + PWA (`vite.config.js` con `base` configurable para `/web-lucirte/`), `package.json`, `.gitignore`, `.env.example`, `firestore.rules`, `firebase.json`, `netlify.toml`, `index.html`, `admin.html` y estructura inicial de `src/` y `public/`.
   - Verificación: `npm install` + `npm run build` OK (`dist/index.html` y `dist/admin.html`), 0 referencias a proyectos anteriores (`eltitan` / `titán` / `cotillón` / `luana`).
 - [ ] **Etapa 2 — Identidad visual 100% propia y assets de marca**
@@ -50,3 +50,4 @@
 ## Bitácora
 
 - **Inicio:** Entorno verificado (`node v26.13.0`, `git 2.55.0`, `python 3.14.7`, OpenJDK `25.0.4.1`, Android SDK presente), repo Git inicializado en `main` y `PLAN.md` creado con la identidad extraída de `@lucirte.ok`.
+- **Etapa 1 (aprobada):** Base web Vite + `vite-plugin-pwa` + configs (`.gitignore`, `.env.example`, `package.json`, `vite.config.js`, `firebase.json`, `firestore.rules`, `netlify.toml`) y entry points iniciales (`index.html`, `admin.html`, `src/`). 0 referencias a proyectos anteriores, `npm run build` OK (`dist/index.html`, `dist/admin.html` y SW generados).

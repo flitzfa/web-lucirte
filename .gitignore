@@ -1,0 +1,30 @@
+# Logs y estado efímero del orquestador
+.orquestador/logs/
+.orquestador/estado.json
+
+# Entorno y secretos
+.env
+.env.local
+*.jks
+*.keystore
+
+# Web (Vite / Node)
+node_modules/
+dist/
+.vite/
+
+# Android / Gradle (app-android/)
+app-android/.gradle/
+app-android/.idea/
+app-android/local.properties
+app-android/**/build/
+.gradle/
+.idea/
+.kotlin/
+local.properties
+**/build/
+*.apk
+
+# OS
+.DS_Store
+Thumbs.db
