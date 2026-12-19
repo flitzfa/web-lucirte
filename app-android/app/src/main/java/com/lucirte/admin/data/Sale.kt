@@ -74,7 +74,11 @@ enum class SaleStatus(val label: String) {
 }
 
 object PaymentMethods {
-    val ALL = listOf("Transferencia", "Efectivo", "Otro")
+    const val TRANSFERENCIA = "Transferencia"
+    const val EFECTIVO = "Efectivo"
+    const val EN_DOS_VECES = "En 2 veces (dentro de 1 mes)"
+    const val OTRO = "Otro"
+    val ALL = listOf(TRANSFERENCIA, EFECTIVO, EN_DOS_VECES, OTRO)
 }
 
 @Immutable

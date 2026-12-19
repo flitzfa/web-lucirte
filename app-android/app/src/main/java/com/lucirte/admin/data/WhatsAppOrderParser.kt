@@ -67,7 +67,7 @@ object WhatsAppOrderParser {
     // WhatsApp/Android a veces pega todo en una sola línea: se reinsertan los cortes.
     private val inlineItemBreakRegex = Regex("""\s+(?=\d+[.)]\s*\d+\s*[×xX]\s)|\s+(?=[-•]\s*(?:\d+\s*[×xX]\s|\*))""")
     private val inlineSectionBreakRegex = Regex(
-        """\s+(?=\*?(?:Total estimado|[Ee]ntrega|Pago|(?:M[eé]todo|Medio) de (?:entrega|pago|env[ií]o)|_?Adjunto|_?En breve))"""
+        """\s+(?=[*_]*(?:Total estimado|[Ee]ntrega[*_]*\s*:|[Pp]ago[*_]*\s*:|(?:[Mm][eé]todo|[Mm]edio)\s+de\s+(?:entrega|pago|env[ií]o)[*_]*\s*:|_?[Aa]djunto\b|_?[Ee]n breve\b))"""
     )
 
     private val uniqueVariants = setOf("Único", "Unico", "Standard", "Única", "Unica")
@@ -174,14 +174,20 @@ object WhatsAppOrderParser {
             }
     }
 
-    /** "Transferencia", "Efectivo" u "Otro"; null si el renglón no traía un valor usable. */
+    /** Normaliza el medio de pago a las opciones de Lucirte; null si el renglón no traía un valor usable. */
     private fun normalizePaymentMethod(raw: String): String? {
         val cleaned = clean(raw).lowercase()
         if (cleaned.isBlank()) return null
         return when {
-            cleaned.contains("transfer") || cleaned.contains("mercado") || cleaned.contains("mp") -> "Transferencia"
-            cleaned.contains("efectivo") -> "Efectivo"
-            else -> "Otro"
+            cleaned.contains("2 veces") ||
+                cleaned.contains("dos veces") ||
+                cleaned.contains("2 cuotas") ||
+                cleaned.contains("dos cuotas") -> PaymentMethods.EN_DOS_VECES
+            cleaned.contains("transfer") ||
+                cleaned.contains("mercado") ||
+                Regex("""\bmp\b""").containsMatchIn(cleaned) -> PaymentMethods.TRANSFERENCIA
+            cleaned.contains("efectivo") -> PaymentMethods.EFECTIVO
+            else -> PaymentMethods.OTRO
         }
     }
 

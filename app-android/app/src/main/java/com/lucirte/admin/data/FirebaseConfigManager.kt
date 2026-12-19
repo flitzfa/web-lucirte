@@ -35,18 +35,30 @@ object FirebaseConfigManager {
 
     private const val TAG = "FirebaseConfig"
 
-    /** Claves que, si faltan, impiden hablar con Firestore (las mismas que exige la web). */
+    /** Valores de relleno usados por `.env.example` (no representan un proyecto real). */
+    private val placeholderValues = setOf(
+        "TU_API_KEY",
+        "tu-proyecto",
+        "1:000000000000:web:0000000000000000000000"
+    )
+
+    internal fun isConfiguredValue(value: String): Boolean {
+        val trimmed = value.trim()
+        return trimmed.isNotBlank() && placeholderValues.none { it.equals(trimmed, ignoreCase = true) }
+    }
+
+    /** Claves que, si faltan (o quedaron con valores de ejemplo), impiden hablar con Firestore. */
     private val requiredKeys = listOf(
         "FIREBASE_API_KEY" to API_KEY,
         "FIREBASE_PROJECT_ID" to PROJECT_ID,
         "FIREBASE_APP_ID" to APP_ID
     )
 
-    /** true cuando `.env` trae las credenciales de Firebase. */
-    val isConfigured: Boolean = requiredKeys.all { it.second.isNotBlank() }
+    /** true cuando `.env` trae credenciales reales de Firebase. */
+    val isConfigured: Boolean = requiredKeys.all { isConfiguredValue(it.second) }
 
     /** Nombres de las claves que faltan en `.env` (vacío si está todo configurado). */
-    val missingKeys: List<String> = requiredKeys.filter { it.second.isBlank() }.map { it.first }
+    val missingKeys: List<String> = requiredKeys.filter { !isConfiguredValue(it.second) }.map { it.first }
 
     /** Texto para mostrarle a quien use la app cuando falta configurar el proyecto. */
     val configurationHint: String

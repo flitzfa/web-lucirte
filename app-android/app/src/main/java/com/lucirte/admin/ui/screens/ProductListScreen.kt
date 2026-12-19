@@ -106,6 +106,7 @@ import coil.compose.AsyncImage
 import coil.request.CachePolicy
 import coil.request.ImageRequest
 import coil.size.Precision
+import com.lucirte.admin.data.FirebaseConfigManager
 import com.lucirte.admin.data.GitHubImageStore
 import com.lucirte.admin.data.Product
 import com.lucirte.admin.ui.theme.GlassCardShape
@@ -288,14 +289,15 @@ fun ProductListScreen(
                     ) {
                         Icon(Icons.Default.Warning, contentDescription = "Error", tint = MaterialTheme.colorScheme.error)
                         Column(modifier = Modifier.weight(1f)) {
+                            val notConfigured = !FirebaseConfigManager.isConfigured
                             Text(
-                                "Sin conexión con la nube",
+                                if (notConfigured) "Falta configurar Firebase" else "Sin conexión con la nube",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
                             Text(
-                                "Asegurate de tener internet.",
+                                if (notConfigured) FirebaseConfigManager.configurationHint else "Asegurate de tener internet.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f),
                                 fontSize = 11.sp

@@ -3,6 +3,7 @@
 # Requiere: gh (logueado) y compilar en esta PC, porque la firma sale de ~/.android/debug.keystore.
 param(
     [Parameter(Mandatory)][string]$Notas,
+    [string]$Repo = "",
     [switch]$SinSubirVersion
 )
 $ErrorActionPreference = 'Stop'
@@ -13,7 +14,19 @@ if (-not $env:JAVA_HOME -or -not (Test-Path $env:JAVA_HOME)) {
     if (Test-Path $jdk) { $env:JAVA_HOME = $jdk }
 }
 
-$repo = 'flitzfa/web-lucirte'
+if (-not $Repo) {
+    $envPath = Join-Path $PSScriptRoot '.env'
+    if (Test-Path -LiteralPath $envPath) {
+        foreach ($line in Get-Content -LiteralPath $envPath) {
+            if ($line -match '^\s*(APP_UPDATE_REPO|LUCIRTE_UPDATES_REPO)\s*=\s*(.+?)\s*$') {
+                $val = $Matches[2].Trim('"', "'", ' ')
+                if ($val) { $Repo = $val; break }
+            }
+        }
+    }
+}
+if (-not $Repo) { $Repo = 'flitzfa/web-lucirte' }
+$repo = $Repo
 $gradle = Join-Path $PSScriptRoot 'app\build.gradle.kts'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $original = [IO.File]::ReadAllText($gradle)

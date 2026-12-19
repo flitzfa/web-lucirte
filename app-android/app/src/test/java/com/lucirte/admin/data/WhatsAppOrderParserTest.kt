@@ -190,4 +190,85 @@ class WhatsAppOrderParserTest {
         assertEquals(29000.0, roundtrip.estimatedProfit, 0.01)
         assertEquals(58000.0, roundtrip.remainingAmount, 0.01)
     }
+
+    @Test
+    fun `parses exact cart js items with and without variant and no space after dollar`() {
+        val message = """
+            Hola Lucirte! Quiero hacer este pedido:
+
+            - 2 x Lattafa Yara Eau de Parfum 100 ml ($28.500 c/u) = $57.000
+            - 1 x Labial Mate Terciopelo (Rojo Rubí) ($8.900 c/u) = $8.900
+
+            Total estimado: $65.900
+            Entrega: Retiro / Ver sin compromiso en Porteña
+            Medio de pago: En 2 veces (dentro de 1 mes)
+        """.trimIndent()
+
+        val parsed = WhatsAppOrderParser.parse(message, emptyList())
+
+        assertEquals(2, parsed.items.size)
+        assertEquals("Lattafa Yara Eau de Parfum 100 ml", parsed.items[0].productName)
+        assertEquals("", parsed.items[0].variant)
+        assertEquals(2, parsed.items[0].quantity)
+        assertEquals(28500.0, parsed.items[0].unitPrice, 0.01)
+
+        assertEquals("Labial Mate Terciopelo", parsed.items[1].productName)
+        assertEquals("Rojo Rubí", parsed.items[1].variant)
+        assertEquals(1, parsed.items[1].quantity)
+        assertEquals(8900.0, parsed.items[1].unitPrice, 0.01)
+
+        assertEquals("Retiro / Ver sin compromiso en Porteña", parsed.deliveryMethod)
+        assertEquals(PaymentMethods.EN_DOS_VECES, parsed.paymentMethod)
+        assertTrue(PaymentMethods.ALL.contains(parsed.paymentMethod))
+    }
+
+    @Test
+    fun `preserves all lucirte delivery and payment options including single line paste`() {
+        val freyreSingleLine = "Hola Lucirte! Quiero hacer este pedido: " +
+            "- 2 x Lattafa Yara Eau de Parfum 100 ml ($28.500 c/u) = $57.000 " +
+            "- 1 x Labial Mate Terciopelo (Rojo Rubí) ($8.900 c/u) = $8.900 " +
+            "Total estimado: $65.900 " +
+            "Entrega: Coordinar entrega en Freyre " +
+            "Medio de pago: En 2 veces (dentro de 1 mes)"
+
+        val parsedFreyre = WhatsAppOrderParser.parse(freyreSingleLine, emptyList())
+        assertEquals(2, parsedFreyre.items.size)
+        assertEquals("Coordinar entrega en Freyre", parsedFreyre.deliveryMethod)
+        assertEquals("En 2 veces (dentro de 1 mes)", parsedFreyre.paymentMethod)
+
+        val envioMessage = """
+            Hola Lucirte! Quiero hacer este pedido:
+
+            - 1 x Body Mist Vainilla Cálida ($ 22.000 c/u) = $ 22.000
+
+            Total estimado: $ 22.000
+            Entrega: Envío a coordinar
+            Medio de pago: Efectivo
+        """.trimIndent()
+
+        val parsedEnvio = WhatsAppOrderParser.parse(envioMessage, catalog)
+        assertEquals("Envío a coordinar", parsedEnvio.deliveryMethod)
+        assertEquals(PaymentMethods.EFECTIVO, parsedEnvio.paymentMethod)
+
+        val sale = Sale(
+            customerName = "Camila",
+            items = parsedFreyre.items,
+            paymentMethod = parsedFreyre.paymentMethod!!,
+            deliveryMethod = parsedFreyre.deliveryMethod!!
+        )
+        val roundtrip = Sale.fromMap("s2", sale.toMap())
+        assertEquals(PaymentMethods.EN_DOS_VECES, roundtrip.paymentMethod)
+        assertEquals("Coordinar entrega en Freyre", roundtrip.deliveryMethod)
+    }
+
+    @Test
+    fun `does not misclassify compra as transferencia`() {
+        val message = """
+            - 1 x Body Mist Vainilla Cálida ($ 22.000 c/u) = $ 22.000
+            Medio de pago: Pago en la compra
+        """.trimIndent()
+
+        val parsed = WhatsAppOrderParser.parse(message, catalog)
+        assertEquals(PaymentMethods.OTRO, parsed.paymentMethod)
+    }
 }
