@@ -1,0 +1,140 @@
+/* =========================================================
+   Lucirte Admin — Variables y reset base
+   Paleta editorial alineada con la tienda pública
+   ========================================================= */
+:root {
+    --color-bg: #FDF9F8;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #F7ECEA;
+    --color-surface-tint: #F2E3E0;
+
+    --color-ink: #1C1518;
+    --color-ink-soft: #62535A;
+    --color-ink-muted: #84747B;
+
+    --color-accent: #A84A5E;
+    --color-accent-dark: #8E3A4C;
+    --color-accent-soft: rgba(168, 74, 94, 0.1);
+    --color-gold: #B8926A;
+    --color-gold-soft: rgba(184, 146, 106, 0.14);
+
+    --color-line: rgba(28, 21, 24, 0.12);
+    --color-line-soft: rgba(28, 21, 24, 0.07);
+
+    --color-danger: #9F2A3A;
+    --color-danger-dark: #801E2C;
+    --color-danger-soft: rgba(159, 42, 58, 0.09);
+
+    --color-success: #256B45;
+    --color-success-soft: rgba(37, 107, 69, 0.1);
+
+    --color-warning: #8A5A19;
+    --color-warning-soft: rgba(184, 146, 106, 0.2);
+
+    --color-info: #4D3B43;
+    --color-info-soft: #F7ECEA;
+
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --shadow-xs: 0 2px 8px rgba(28, 21, 24, 0.04);
+    --shadow-soft: 0 8px 24px rgba(28, 21, 24, 0.06);
+    --shadow-elev: 0 18px 44px rgba(28, 21, 24, 0.1);
+    --shadow-deep: 0 28px 70px rgba(28, 21, 24, 0.18);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 0.16s;
+    --dur-base: 0.24s;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

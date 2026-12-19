@@ -1,0 +1,161 @@
+/* =========================================================
+   Lucirte Admin — Pantalla de ingreso
+   ========================================================= */
+.login-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse 72% 58% at 10% 0%, rgba(168, 74, 94, 0.11) 0%, transparent 62%),
+        radial-gradient(ellipse 68% 54% at 92% 100%, rgba(184, 146, 106, 0.14) 0%, transparent 62%),
+        linear-gradient(160deg, #FFFFFF 0%, var(--color-bg) 52%, var(--color-surface-soft) 100%);
+}
+
+.login-card {
+    position: relative;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-elev);
+    padding: 44px 38px 36px;
+    width: 100%;
+    max-width: 430px;
+    overflow: hidden;
+    animation: lucirteFadeUp 0.45s var(--ease) both;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-gold) 55%, var(--color-accent-dark) 100%);
+}
+
+@keyframes lucirteFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-line);
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.login-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 6px;
+}
+
+.login-header h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--color-ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.login-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+}
+
+.login-banner {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    border: 1px solid transparent;
+    background: var(--color-surface-soft);
+    color: var(--color-ink);
+}
+
+.login-banner[hidden] {
+    display: none;
+}
+
+.login-banner--warning {
+    background: var(--color-warning-soft);
+    border-color: rgba(184, 146, 106, 0.45);
+    color: var(--color-warning);
+}
+
+.login-banner--error {
+    background: var(--color-danger-soft);
+    border-color: rgba(159, 42, 58, 0.25);
+    color: var(--color-danger);
+}
+
+.login-banner--info {
+    background: var(--color-info-soft);
+    border-color: var(--color-line);
+    color: var(--color-info);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-footer {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line-soft);
+    text-align: center;
+}
+
+.login-store-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+    transition: color var(--dur-fast) var(--ease);
+}
+
+.login-store-link:hover {
+    color: var(--color-accent);
+}
+
+@media (max-width: 520px) {
+    .login-card {
+        padding: 34px 24px 28px;
+    }
+
+    .login-header h1 {
+        font-size: 1.75rem;
+    }
+}
