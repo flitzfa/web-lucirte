@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Lucirte">
+  <rect width="64" height="64" rx="14" fill="#1C1518"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="9.5" fill="none" stroke="#B8926A" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="30" y="45" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="38" font-weight="600" fill="#FDF9F8">L</text>
+  <circle cx="44" cy="43" r="3.2" fill="#A84A5E"/>
+</svg>
