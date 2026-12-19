@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base de Lucirte: fondo porcelana cálida, sin barra de acción (todo lo pinta Compose) -->
+    <style name="Theme.LucirteAdmin" parent="android:Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/lucirte_porcelain</item>
+        <item name="android:statusBarColor">@color/lucirte_porcelain</item>
+        <item name="android:navigationBarColor">@color/lucirte_porcelain</item>
+    </style>
+</resources>

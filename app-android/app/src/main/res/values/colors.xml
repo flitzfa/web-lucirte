@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lucirte · Perfumes & Maquillaje — paleta editorial oficial -->
+    <color name="lucirte_porcelain">#FFFDF9F8</color>
+    <color name="lucirte_petal">#FFF7ECEA</color>
+    <color name="lucirte_blush">#FFEFE0DC</color>
+    <color name="lucirte_rosewood">#FFA84A5E</color>
+    <color name="lucirte_rosewood_dark">#FF8E3A4C</color>
+    <color name="lucirte_rosewood_soft">#FFF5E3E7</color>
+    <color name="lucirte_champagne">#FFB8926A</color>
+    <color name="lucirte_champagne_soft">#FFF5ECE2</color>
+    <color name="lucirte_ink">#FF1C1518</color>
+    <color name="lucirte_soft_ink">#FF62535A</color>
+    <color name="lucirte_line">#FFE9DCD9</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
