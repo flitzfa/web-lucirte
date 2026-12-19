@@ -1641,6 +1641,41 @@ a {
   text-align: center;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
+.cart-item-thumb--placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cart-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.cart-item-remove {
+  padding: 0;
+}
+
+.cart-empty-title {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cart-empty-btn {
+  margin-top: 1.15rem;
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
