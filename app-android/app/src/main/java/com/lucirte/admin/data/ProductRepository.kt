@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import com.google.android.gms.tasks.Tasks
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ListenerRegistration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,6 +21,7 @@ import java.util.UUID
 class ProductRepository(private val context: Context) {
     private var productsListener: ListenerRegistration? = null
     private var categoriesListener: ListenerRegistration? = null
+    private var authStateListener: FirebaseAuth.AuthStateListener? = null
 
     private val _productsFlow = MutableStateFlow<List<Product>>(emptyList())
     val productsFlow: StateFlow<List<Product>> = _productsFlow.asStateFlow()
@@ -29,6 +31,21 @@ class ProductRepository(private val context: Context) {
 
     private val _connectionFailed = MutableStateFlow(false)
     val connectionFailed: StateFlow<Boolean> = _connectionFailed.asStateFlow()
+
+    @Volatile
+    private var seededDefaultsAttempted = false
+    @Volatile
+    private var lastServerCategoriesEmpty = false
+
+    companion object {
+        private val DEFAULT_CATEGORIES = listOf(
+            Category(id = "perfumes", name = "Perfumes", icon = "🌸"),
+            Category(id = "body-mist", name = "Body Mist", icon = "✨"),
+            Category(id = "maquillaje", name = "Maquillaje", icon = "💄"),
+            Category(id = "labiales", name = "Labiales", icon = "💋"),
+            Category(id = "combos", name = "Combos", icon = "🎁")
+        )
+    }
 
     init {
         startSync()
@@ -82,24 +99,52 @@ class ProductRepository(private val context: Context) {
                     _categoriesFlow.value = list
                     Log.d("ProductRepository", "Sincronizadas ${list.size} ${if (list.size == 1) "categoría" else "categorías"} en tiempo real.")
 
-                    // Poblamos con categorías por defecto de Lucirte si la colección en la nube está vacía
-                    if (list.isEmpty()) {
-                        val defaults = listOf(
-                            Category(id = "perfumes", name = "Perfumes", icon = "🌸"),
-                            Category(id = "body-mist", name = "Body Mist", icon = "✨"),
-                            Category(id = "maquillaje", name = "Maquillaje", icon = "💄"),
-                            Category(id = "labiales", name = "Labiales", icon = "💋"),
-                            Category(id = "combos", name = "Combos", icon = "🎁")
-                        )
-                        for (cat in defaults) {
-                            try {
-                                firestore.collection("categories").document(cat.id).set(cat.toMap())
-                            } catch (e: Exception) {
-                                Log.e("ProductRepository", "Error al escribir categoría por defecto: ${e.message}")
-                            }
+                    if (!snapshot.metadata.isFromCache) {
+                        lastServerCategoriesEmpty = list.isEmpty()
+                        if (list.isEmpty()) {
+                            seedDefaultCategoriesIfReady()
+                        } else {
+                            seededDefaultsAttempted = true
                         }
                     }
                 }
+            }
+
+        // Si el snapshot del servidor llegó antes de terminar el login silencioso,
+        // sembramos las categorías por defecto apenas se autentica el admin.
+        runCatching {
+            val auth = FirebaseAuth.getInstance()
+            val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
+                if (firebaseAuth.currentUser != null && lastServerCategoriesEmpty) {
+                    seedDefaultCategoriesIfReady()
+                }
+            }
+            auth.addAuthStateListener(listener)
+            authStateListener = listener
+        }
+    }
+
+    /**
+     * Siembra las categorías iniciales de Lucirte una sola vez en un batch atómico,
+     * únicamente cuando el servidor confirmó colección vacía y el admin ya está autenticado.
+     */
+    private fun seedDefaultCategoriesIfReady() {
+        if (seededDefaultsAttempted || !lastServerCategoriesEmpty) return
+        val currentUser = runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull() ?: return
+        val firestore = FirebaseConfigManager.getFirestore(context) ?: return
+
+        seededDefaultsAttempted = true
+        Log.d("ProductRepository", "Sembrando categorías iniciales de Lucirte para ${currentUser.uid}...")
+        val batch = firestore.batch()
+        for (cat in DEFAULT_CATEGORIES) {
+            batch.set(firestore.collection("categories").document(cat.id), cat.toMap())
+        }
+        batch.commit()
+            .addOnSuccessListener {
+                Log.d("ProductRepository", "Categorías iniciales creadas correctamente.")
+            }
+            .addOnFailureListener { e ->
+                Log.e("ProductRepository", "No se pudieron crear las categorías iniciales: ${e.message}")
             }
     }
 
@@ -109,6 +154,10 @@ class ProductRepository(private val context: Context) {
         productsListener = null
         categoriesListener?.remove()
         categoriesListener = null
+        authStateListener?.let { listener ->
+            runCatching { FirebaseAuth.getInstance().removeAuthStateListener(listener) }
+        }
+        authStateListener = null
     }
 
     // Guarda o actualiza un producto directamente en Firestore
