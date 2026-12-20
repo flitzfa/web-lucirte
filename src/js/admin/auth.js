@@ -56,6 +56,8 @@ function showPanel(user) {
   if (loginSection) loginSection.hidden = true;
   if (adminPanel) adminPanel.hidden = false;
   if (adminUserEmail) adminUserEmail.textContent = user.email || '';
+  setLoginFormDisabled(false);
+  if (loginBtn) loginBtn.innerHTML = LOGIN_BTN_HTML;
 }
 
 function startAdminModules() {
