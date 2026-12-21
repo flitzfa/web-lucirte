@@ -619,7 +619,7 @@ export function initCart() {
       .catch(() => announce('Seleccioná el texto y copialo manualmente.'));
   });
 
-  bindCopyButton('copy-cbu-btn', () => getStoreConfig().transfer.cbu, 'CBU');
+  bindCopyButton('copy-cbu-btn', () => getStoreConfig().transfer.cbu, 'CVU');
   bindCopyButton('copy-alias-btn', () => getStoreConfig().transfer.alias, 'Alias');
 
   initCustomSelects();
