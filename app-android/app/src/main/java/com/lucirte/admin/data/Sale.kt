@@ -82,6 +82,14 @@ object PaymentMethods {
 }
 
 @Immutable
+data class InstallmentPlanStatus(
+    val isOverdue: Boolean,
+    val daysRemaining: Int,
+    val overdueWeeks: Int,
+    val badgeText: String
+)
+
+@Immutable
 data class Sale(
     val id: String = UUID.randomUUID().toString(),
     val customerName: String = "",
@@ -117,6 +125,45 @@ data class Sale(
             SaleStatus.PENDING -> paidAmount.coerceIn(0.0, total)
             SaleStatus.PAID, SaleStatus.DELIVERED -> total
         }
+
+    val isTwoInstallments: Boolean
+        get() = paymentMethod.equals(PaymentMethods.EN_DOS_VECES, ignoreCase = true)
+
+    /**
+     * Seguimiento del plazo de 1 mes (30 días) para ventas pendientes "En 2 veces".
+     * Devuelve null si la venta ya está pagada/entregada o usa otro medio de pago.
+     */
+    fun installmentPlanStatus(nowMillis: Long = System.currentTimeMillis()): InstallmentPlanStatus? {
+        if (!isTwoInstallments || status != SaleStatus.PENDING) return null
+        val msPerDay = 86_400_000L
+        val windowDays = 30
+        val daysElapsed = ((nowMillis - createdAt) / msPerDay).coerceAtLeast(0L).toInt()
+        return if (daysElapsed <= windowDays) {
+            val remaining = windowDays - daysElapsed
+            val prefix = if (effectivePaidAmount > 0.0) "1ra cuota paga" else "En 2 veces"
+            val timeText = when (remaining) {
+                0 -> "vence hoy"
+                1 -> "queda 1 día"
+                else -> "quedan $remaining días"
+            }
+            InstallmentPlanStatus(
+                isOverdue = false,
+                daysRemaining = remaining,
+                overdueWeeks = 0,
+                badgeText = "$prefix · $timeText"
+            )
+        } else {
+            val overdueDays = daysElapsed - windowDays
+            val weeks = ((overdueDays - 1) / 7) + 1
+            val weekLabel = if (weeks == 1) "1 semana de recargo" else "$weeks semanas de recargo"
+            InstallmentPlanStatus(
+                isOverdue = true,
+                daysRemaining = 0,
+                overdueWeeks = weeks,
+                badgeText = "Pasó 1 mes · $weekLabel"
+            )
+        }
+    }
 
     val remainingAmount: Double
         get() = (total - effectivePaidAmount).coerceAtLeast(0.0)

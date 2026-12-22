@@ -662,10 +662,16 @@ fun SaleFormScreen(
                     }
 
                     if (status == SaleStatus.PENDING) {
+                        val isTwoInstallments = paymentMethod.equals(PaymentMethods.EN_DOS_VECES, ignoreCase = true)
                         OutlinedTextField(
                             value = paidAmountText,
                             onValueChange = { if (it.isEmpty() || it.matches(Regex("^\\d*\\.?\\d*$"))) paidAmountText = it },
-                            label = { Text("Seña / pago parcial (opcional)", fontWeight = FontWeight.Bold) },
+                            label = {
+                                Text(
+                                    text = if (isTwoInstallments) "1ra cuota / pago parcial" else "Seña / pago parcial (opcional)",
+                                    fontWeight = FontWeight.Bold
+                                )
+                            },
                             placeholder = { Text("0") },
                             prefix = { Text("$ ", fontWeight = FontWeight.Bold, color = InkEspresso) },
                             supportingText = {
@@ -683,6 +689,28 @@ fun SaleFormScreen(
                             colors = saleFieldColors(),
                             shape = RoundedCornerShape(12.dp)
                         )
+                        if (isTwoInstallments && total > 0.0) {
+                            val halfTotal = kotlin.math.round(total / 2.0)
+                            val isHalfLoaded = paidAmount > 0.0 && kotlin.math.abs(paidAmount - halfTotal) < 0.01
+                            FilterChip(
+                                selected = isHalfLoaded,
+                                onClick = { paidAmountText = formatNumericInput(halfTotal) },
+                                label = {
+                                    Text(
+                                        text = "Cargar 50% (1ra cuota: ${formatSaleCurrency(halfTotal)})",
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = RosewoodPrimary,
+                                    selectedLabelColor = Color.White,
+                                    containerColor = PetalSurfaceVariant,
+                                    labelColor = RosewoodDark
+                                ),
+                                shape = PillShape
+                            )
+                        }
                     }
 
                     OutlinedTextField(

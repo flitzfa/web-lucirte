@@ -969,12 +969,34 @@ private fun SaleCard(
                         )
                     }
                     if (sale.isDepositOnly) {
+                        val paidPrefix = if (sale.isTwoInstallments) "1ra cuota" else "Seña"
                         Text(
-                            text = "Seña ${formatSaleCurrency(sale.effectivePaidAmount)} · Resta ${formatSaleCurrency(sale.remainingAmount)}",
+                            text = "$paidPrefix ${formatSaleCurrency(sale.effectivePaidAmount)} · Resta ${formatSaleCurrency(sale.remainingAmount)}",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = RosewoodDark
                         )
+                    }
+                    sale.installmentPlanStatus()?.let { planStatus ->
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Surface(
+                            color = if (planStatus.isOverdue) {
+                                MaterialTheme.colorScheme.error.copy(alpha = 0.12f)
+                            } else {
+                                PetalSurfaceVariant
+                            },
+                            shape = PillShape
+                        ) {
+                            Text(
+                                text = planStatus.badgeText,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (planStatus.isOverdue) MaterialTheme.colorScheme.error else RosewoodDark,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
                     }
                 }
 
