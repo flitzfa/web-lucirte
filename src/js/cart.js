@@ -316,14 +316,40 @@ function updateTransferDetails() {
 function updatePaymentInfo() {
   const payment = document.getElementById('payment-method')?.value || '';
   const transferInfo = document.getElementById('transfer-info');
+  const transferTitle = document.getElementById('transfer-title');
+  const transferNote = document.getElementById('transfer-note');
   const installmentsNote = document.getElementById('installments-note');
+  const isTransfer = payment === 'Transferencia';
+  const isInstallments = payment === 'En 2 veces (dentro de 1 mes)';
+
+  if (installmentsNote) {
+    installmentsNote.hidden = !isInstallments;
+    if (isInstallments) {
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const halfPrice = Math.round(totalPrice / 2);
+      const halfHint = halfPrice > 0 ? ` (por ejemplo, 2 pagos de ${formatARS(halfPrice)})` : '';
+      installmentsNote.textContent =
+        `Podés abonar en dos veces dentro de un mes${halfHint}. ` +
+        'Si querés adelantar la primera parte por transferencia te dejamos los datos abajo, o coordiná en efectivo por WhatsApp. ' +
+        'Pasado el mes, el monto se ajusta semanalmente.';
+    }
+  }
 
   if (transferInfo) {
-    transferInfo.hidden = payment !== 'Transferencia';
-    if (!transferInfo.hidden) updateTransferDetails();
-  }
-  if (installmentsNote) {
-    installmentsNote.hidden = payment !== 'En 2 veces (dentro de 1 mes)';
+    transferInfo.hidden = !(isTransfer || isInstallments);
+    if (!transferInfo.hidden) {
+      updateTransferDetails();
+      if (transferTitle) {
+        transferTitle.textContent = isInstallments
+          ? 'Datos para transferir la primera parte (opcional)'
+          : 'Datos de transferencia';
+      }
+      if (transferNote) {
+        transferNote.textContent = isInstallments
+          ? 'Si transferís ahora, enviá el comprobante por WhatsApp y coordinamos el resto.'
+          : 'Después enviá el comprobante por WhatsApp.';
+      }
+    }
   }
 }
 
